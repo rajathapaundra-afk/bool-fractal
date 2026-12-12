@@ -1,0 +1,24 @@
+# Local LaTeX, smoke tests and historical release outputs
+*.pdf
+*.log
+*.aux
+*.out
+*.synctex.gz
+*.zip
+paper-*.png
+/probe.tex
+/compile.txt
+/replay.txt
+/SHA256.txt
+/target.json
+/new.json
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

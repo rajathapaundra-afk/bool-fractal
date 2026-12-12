@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this research software with the Git revision used. See AI_DISCLOSURE.md for AI assistance."
+title: "Bool Fractal (BFk) — Finite similarity graphs and dimension certificates"
+type: software
+authors:
+  - name: "Bool Fractal contributors"
+contact:
+  - name: "rajathapaundra-afk"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - Hausdorff dimension
+  - graph-directed systems
+  - fractals
+  - reproducible research

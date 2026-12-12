@@ -1,0 +1,29 @@
+name: Verify BFk
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Replay the manuscript and check negative controls
+        run: |
+          python -B example.py
+          python -B test_density.py
+          python -B verify_density.py
+          python -B matrix_audit.py
+      - name: Verify a fresh target
+        run: |
+          python -B density.py 2.5 --ambient 3 --epsilon 1e-9 --out target.json
+          python -B verify_density.py target.json

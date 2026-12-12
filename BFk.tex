@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\definecolor{ink}{HTML}{163447}
+\definecolor{jade}{HTML}{00695D}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,pdftitle={A fixed entrance bit for dimension approximation in a family of finite similarity graphs}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\head}[2]{{\color{jade}\small\bfseries \(\mathrm{BF}_k\) \quad / \quad RESEARCH NOTE \quad #1 \hfill REVIEW DRAFT \quad 13 DEC 2026}\par
+{\color{ink}\rule{\linewidth}{.6pt}}\par\vspace{3pt}{\Large\bfseries\color{ink}#2}\par}
+\newcommand{\sub}[1]{\par\smallskip{\color{jade}\bfseries #1}\par}
+\newcommand{\HH}{\dim_{\mathrm H}}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\RR}{\mathbb R}
+\begin{document}
+\head{01}{A fixed entrance bit for dimension approximation\\ in a family of finite similarity graphs}
+
+\textbf{Abstract.} We give a sparse construction in a prescribed binary transition graph with two contraction ratios, $49/100$ and $109/200$. A finite mask encodes a target dimension. One fixed edge controls access to the encoded component. A truncated expansion of unity determines the mask. We realize the pressure root as a Hausdorff dimension using algebraic attachment points, two rotations, and a finite return approximation. The spectrum is dense as the state budget increases. We make no priority claim.
+
+\sub{Provenance and AI disclosure}
+{\small Project maintained by \texttt{rajathapaundra-afk}. OpenAI ChatGPT and Codex assisted substantially with the constructions, proof arguments, literature search, code, tests and manuscript. The separate checkers share this AI-assisted development history. The results await external mathematical review. Text and data licensed under CC BY 4.0.}
+
+\sub{Statement}
+For $d\in\{2,3\}$ use the family on page 2. The root is state zero. Let $X(G)$ be the closure of the union of all images of a smooth generating loop along finite allowed paths, including the empty path. Write $D(G)=\HH X(G)$.
+
+\textbf{Theorem.} Given $1\le t\le d$, an integer $n\ge3$ and $2^{k-2}\ge\max(20,n+9)$, there is a mask $G$ with bit 3 off such that
+\[
+ D(G)=1,\qquad H=G\mathbin{\mathrm{OR}}8,\qquad |D(H)-t|<5\,2^{-n}.
+\]
+At most $9n+66$ bits of $H$ are active. The binary index of the entrance is zero-based. The rest of the mask depends on $t$.
+
+\textbf{Consequences.} The closure of the dimension spectrum over $k$ is $[1,d]$. The closure of the changes obtained by enabling bit 3 is $[0,d-1]$. The upper bounds follow from inclusion, the root curve and the ambient dimension. Each finite family gives only finitely many dimensions. Even their union is countable. For $k\ge7$ we may use $n=2^{k-2}-9$.
+
+\sub{What the result tests}
+An entrance edge can expose any previously unreachable component in an unrestricted graph. Even density is easy without the prescribed transition law. In a binary cube construction, allow all $2^d$ children on $\ell$ levels per period of length $N$ and one child on the other levels. The period maps have contraction $2^{-N}$ with disjoint open cube images, giving dimension $d\ell/N$. Adding a root curve clips this from below at one.
+
+The question here is whether a comparable construction fits the specified XOR rule, placements and ratios, with an exponential error bound in the number of chain states. The mask changes reachability. The new edge lies on no directed cycle. It does not alter the internal dynamics of the encoded component.
+
+\sub{Scope for review}
+This note isolates one construction. The state budget grows with accuracy and the rotation and attachment rules are specified below. The numerical claims concern the ideal closure. Any finite collection of the smooth loop images has Hausdorff dimension one, independent of display resolution. Full dimension alone implies neither a volume certificate nor an interior certificate.
+
+\newpage
+\head{02}{Transition law and target encoding}
+Put $m=2^k$. States $q$ and labels $j$ range from $0$ to $m-1$. Write $q=2^{k-1}a+b$ and $j=2u+v$, where $a,v$ are bits. Let $p(u)$ be the parity of the binary digit sum. Bit $mq+j$ permits the edge with destination and ratio
+\[
+ T(q,j)=2(b\xor u)+(a\xor v\xor(p(u)v)),\qquad
+ r_{qj}=\frac{98+11(a\xor v)}{200}.
+\]
+Here $\oplus$ denotes bitwise XOR. Set $r=98/200$ and $h=109/200$.
+
+\sub{Geometry fixed before choosing the mask}
+Write $g(z)=1+(9/50)\cos(4z)$. Use the loops
+\begin{align*}
+ L_2(z)&=(g(z)+(4/25)\sin(3z))(\cos z,\sin z),\\
+ L_3(z)&=(g(z)\cos z,g(z)\sin z,(8/25)\sin(3z)).
+\end{align*}
+For the $(j+1)$st prime $p_j$, take the first-quadrant angle with sine $(p_j-1)/(p_j+1)$ and cosine $2\sqrt{p_j}/(p_j+1)$. Define
+\[
+ F_{qj}(x)=L_d(\theta_j)+r_{qj}R_j(x-L_d(0)).
+\]
+In the plane only $R_0$ is nonidentity. In space $R_0$ rotates around the $z$ axis and $R_3$ around the $x$ axis, with all others identity. Each specified rotation has cosine $5/13$ and sine $12/13$. The first edge acts outermost. These choices specify the Phase 6 variant throughout this paper.
+
+\sub{Construction}
+Take $B=r^{-t}\in(2,9)$, $z_0=1$, $a_i=\lfloor Bz_{i-1}\rfloor$, $z_i=Bz_{i-1}-a_i$. Hence $a_1\ge2$, $0\le a_i\le8$ and $1=\sum_{i=1}^n a_iB^{-i}+z_n B^{-n}$ with $0\le z_n<1$.
+
+Denote state $2i$ by $[i]$. All indices used are below $2^{k-2}$. An ordinary edge $[i]\to[w]$ uses label $2((2i)\xor w)$, hence ratio $r$. Set $U=\{[1],\ldots,[8]\}$ and $Z=[19]$. Form $P_1,\ldots,P_{n-1}$ by taking the first $n-1$ indices from $9$ upwards skipping $19$, in reverse order. Thus $P_{n-1}=[9]$.
+
+At step 1 use each member of $U$ as a source. At step $i>1$ use $P_{i-1}$. From each such source add ordinary edges to $[1],\ldots,[a_i]$ and, if $i<n$, to $P_i$. Add label 3 from $[9]$ to $Z$ and an ordinary edge from $Z$ to $[1]$. Include a root self-loop of label 0. Only $H$ adds label 3 at the root, entering $[1]$. No other edges are enabled. The count is at most $8\cdot9+9(n-2)+8+4=9n+66$.
+
+\sub{Small example}
+For $t=5/2$, $n=3$ and $k=7$, the base is $(10/7)^5$. The digits are $5,5,3$. The chain runs through $[10],[9]$. From a copy one can return to the copies by five paths in one step, five in two steps, three in three steps, and one via $[19]$ in four steps. The last path has product $r^3h$. The resulting root lies between $2.49625$ and $2.49626$.
+
+\newpage
+\head{03}{Pressure, return paths and accuracy}
+With the entrance closed, only a self-loop is reachable. Its nested images add one limit point to the countable family of curves, giving $D(G)=1$. With the entrance open, all reachable nonroot states form one strongly connected component. Each is reachable from $[1]$ and can follow the chain to $Z$ and back to $[1]$.
+
+\sub{Computing the pressure root}
+Let $M(s)$ sum the weights $r_e^s$ over edges of this component for each ordered pair. For a first return to the \emph{set} $U$, there are $a_i$ paths of length $i$ with product $r^i$, and one path via $Z$ with product $r^nh$. Thus
+\[
+ f(s)=\sum_{i=1}^n a_i r^{is}+ r^{ns}h^s .
+\]
+This strictly decreasing function has a unique positive root $f(s_*)=1$. Assign value one to the reachable copies in $U$. Propagate values backwards from $Z$ along the chain by weighted child sums at $s_*$. Every value is positive and the sum at each copy equals $f(s_*)$. Thus $M(s_*)w=w$ for a positive vector $w$. Diagonal similarity to a stochastic matrix gives spectral radius one.
+
+\sub{Recovering a geometric subsystem}
+The limit set of infinite paths inside the component has dimension at most $\min(d,s_*)$. Indeed, at any larger exponent than $s_*$, the weighted row sums of path products tend to zero by comparison with $w$. All cylinder diameters are bounded by a common constant times their contraction products. Finite images of the loop contribute dimension one. Compactness of the path space and uniform contraction imply that all additional closure points are infinite-path limits. Finite entrance prefixes only give countably many similar copies.
+
+For related approximation by self-similar subsystems, see Farkas [6]. Here we need to recover the pressure root itself. For the lower bound, return to the \emph{single state} $[1]$. At $s_*$ the edge probabilities $r_e^{s_*}w_{\rm target}/w_{\rm source}$ sum to one. A return occurs almost surely since the finite chain is irreducible. A fixed positive chance of returning in a bounded number of steps suffices. On first-return words $v$ the vector factors telescope, so $\sum_v r_v^{s_*}=1$. For each $0<s<s_*$ a finite truncation already has sum greater than one. The finite return systems therefore have similarity dimensions tending to $s_*$. Page 4 verifies their geometric hypotheses for sufficiently long truncations. Their attractors are subsets of the path limit, giving $D(H)=\max(1,\min(d,s_*))$.
+
+\sub{Error bound}
+Since $f(t)-1=r^{nt}(h^t-z_n)$, its magnitude is less than $2^{-n}$. The magnitude of the logarithmic derivative of $f$ is at least $\log(1/h)>1/2$ by weighted averaging. Hence $|s_*-t|<4\,2^{-n}$ using $|\log(1+x)|\le 2|x|$ for $|x|\le1/2$. Clipping cannot increase the error. Page 5 accounts for finite precision.
+
+\newpage
+\head{04}{Why the return systems have full predicted dimension}
+We apply Hochman's Corollary 1.7 [4] to finite first-return systems. All parameters of the similarities are algebraic. We verify linear irreducibility, absence of a common fixed point and absence of exact map overlaps. The last condition allows intersections between images.
+
+\sub{Two return words}
+The return $[1]\to[2]\to[1]$ has labels 0 and 10 since $a_1\ge2$. The return from $[1]$ along the entire chain through $Z$ uses label 3 exactly once and never uses label 0. Its first ordinary target has index at least 9. Subsequent ordinary targets have smaller indices than their sources, excluding the equation $w=2i$ for a zero label. Both paths return for the first time. In space these give rotations about distinct coordinate axes. An invariant line would have to be both axes and an invariant plane would give an invariant normal line. In the plane the first rotation alone has no invariant line.
+
+\sub{Recovering the last edge}
+Center coordinates at $L_d(0)$. The translation of label $j$ is $b_j=v_j+c_j\sqrt{p_j}e_1$, with rational $v_j$ and positive rational $c_j$. Indeed $\sin(3\theta_j)$ and $\cos(4\theta_j)$ are rational and both radial factors are positive. The numbers $1,\sqrt{p_0},\ldots,\sqrt{p_{m-1}}$ are rationally independent. To see this, induct on the primes. A new prime square root in the earlier field would be an eigenvector of every independent sign flip. The earlier squarefree monomials have distinct sign characters, forcing a rational multiple of a single monomial, impossible by the new prime's valuation. Thus each extension doubles the degree and allows both signs.
+
+Let $z_j(y)$ extract the coefficient of $\sqrt{p_j}$ divided by $c_j$ in this rational span. The inverse of an edge of numerator $l\in\{98,109\}$ acts by
+\[
+ z_j(F_e^{-1}y)=25U_e(z_j(y)-{\bf1}_{j=\mathrm{label}(e)}e_1),
+ \qquad U_e=(8/l)R_{\mathrm{label}(e)}^{T}.
+\]
+Both $U_e$ and its inverse have denominators prime to five. Normalize coefficients before reducing. For any nonempty word $v$, the residues $z_j(F_v^{-1}0)/25$ modulo five vanish except at the last label, where $-U_e e_1$ distinguishes the two numerators. Equal maps thus allow right cancellation until the words agree. Determinism and unique first-return parsing finish the argument.
+
+\sub{Fixed points}
+At a word's fixed point the same normalized coordinates solve a rational system with matrix $I-25^{|v|}U_{\rm last}\cdots U_{\rm first}$ and right side divisible by 25 over rationals integral at five. The matrix reduces to identity. Thus the coordinates are divisible by 25 and the same last-edge test applies. For two equal-length words fixing one point, move their common last map to the front. Both rotated words fix its image of that point. Iteration recovers all labels. If the two returns above shared a fixed point, their two concatenation orders would contradict this conclusion since their first labels differ.
+
+\newpage
+\head{05}{Numerical certificates and related work}
+\sub{Rational implementation}
+For a rational target let $Q=2^{n+6}$ and $t_0=\lfloor Qt\rfloor/Q$. Enclose $r^{t_0}$ in $[L,U]$ using outward-rounded integer square roots and products. Put $b=\lfloor Q/U\rfloor$ and refine until $(b+2)L\ge Q$. The implemented base $B'=b/Q$ satisfies $2<B'\le r^{-t_0}\le B'+2/Q$. The effective exponent $\log B'/\log(1/r)$ is within $3/Q$ of $t$. Since $B'>2$, the same truncation argument holds before clipping, even if the effective exponent is slightly below one. This gives the claimed bound of $5\,2^{-n}$.
+
+\sub{Replay using the full graph}
+The separately implemented script \texttt{matrix\_audit.py} reconstructs every reachable state, including the root. It checks both return rotations and tests the supplied spectral endpoints with rational elimination. At the lower endpoint it rounds edge weights down and requires a nonpositive pivot of $I-M$. At the upper endpoint it rounds up and requires positive pivots throughout. For a nonnegative matrix, radius below one implies positive leading principal minors by restriction and eigenvalue pairing. Conversely positive pivots preserve nonpositive off-diagonals in Schur complements and give a nonnegative inverse. Then $z=(I-M)^{-1}\mathbf1$ satisfies $Mz<z$, proving radius below one. Monotonicity transfers the bounds to the unrounded matrices.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\hline
+Target & $d$ & $k$ & Active bits & Error below\\ \hline
+1.618033988749895 & 2 & 8 & 96 & $1.25\cdot10^{-12}$\\
+2.5 & 3 & 8 & 155 & $4.27\cdot10^{-14}$\\
+2.123456789123456789 & 3 & 9 & 206 & $1.35\cdot10^{-21}$\\ \hline
+\end{tabular}
+\end{center}
+
+\sub{Scope and references}
+Graph-directed dimension theory [1], beta expansions [2] and subsystem spectra [3] are established topics. Ghenciu and Pavlov [5] obtain an entire extended spectrum using closed shift-invariant sets, including a graph-directed version. Their framework imposes an open set condition. Our finite masks vary with $k$ and yield a countable dense spectrum using an algebraic return argument. Whether the particular encoding and rate already occur in an equivalent formulation remains open in this review.
+
+\small
+[1] R. D. Mauldin and S. C. Williams. \href{https://doi.org/10.1090/S0002-9947-1988-0961615-4}{Hausdorff dimension in graph directed constructions}. Trans. Amer. Math. Soc. 309 (1988).
+
+[2] W. Parry. \href{https://doi.org/10.1007/BF02020954}{On the $\beta$-expansions of real numbers}. Acta Math. Acad. Sci. Hungar. 11 (1960).
+
+[3] V. Chousionis, D. Leykekhman and M. Urbański. \href{https://arxiv.org/abs/1802.01125}{The dimension spectrum of graph directed Markov systems}. arXiv:1802.01125.
+
+[4] M. Hochman. \href{https://arxiv.org/abs/1503.09043}{On self-similar sets with overlaps and inverse theorems for entropy in $\mathbb R^d$}. arXiv:1503.09043, Corollary 1.7.
+
+[5] A. E. Ghenciu and R. Pavlov. \href{https://doi.org/10.1016/j.jmaa.2025.130267}{The extended Hausdorff dimension spectrum of a conformal iterated function system is maximal}. J. Math. Anal. Appl. 557 (2026), 130267.
+
+[6] Á. Farkas. \href{https://arxiv.org/abs/1505.05746}{Dimension approximation of attractors of graph directed IFSs by self-similar sets}. arXiv:1505.05746.
+\end{document}
