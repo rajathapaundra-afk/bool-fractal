@@ -52,3 +52,5 @@ This repository contains the Phase 9 research draft and its reproducibility code
 - Third-party papers retain their own terms. References link to the originals.
 
 See [CITATION.cff](CITATION.cff) for citation metadata. For an academic citation, include the exact Git revision used.
+
+[Local packaging and future GitHub publication guide (Indonesian)](GITHUB.id.md)
